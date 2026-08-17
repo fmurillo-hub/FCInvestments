@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Consultants Investments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#161d2b;
+    --paper:#ece7db;
+    --paper-2:#f7f4ec;
+    --line:#c9c1ac;
+    --line-soft:#ddd6c3;
+    --brass:#a3743a;
+    --brass-dark:#7a5527;
+    --teal:#2e5f56;
+    --teal-light:#e4ebe8;
+    --red:#8a3b2e;
+    --muted:#6b6455;
+    --radius:2px;
+    --font-display:'Fraunces', serif;
+    --font-body:'IBM Plex Sans', sans-serif;
+    --font-mono:'IBM Plex Mono', monospace;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--font-body);
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px 64px;
+  }
+  header.masthead{
+    border-bottom:3px double var(--ink);
+    padding:28px 0 16px;
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:16px;
+  }
+  .brand{
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+  }
+  .brand .kicker{
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--brass-dark);
+  }
+  .brand h1{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:38px;
+    margin:0;
+    letter-spacing:-.01em;
+  }
+  .brand .sub{
+    font-size:13px;
+    color:var(--muted);
+    font-family:var(--font-mono);
+  }
+  .lang-toggle{
+    display:flex;
+    border:1.5px solid var(--ink);
+    border-radius:var(--radius);
+    overflow:hidden;
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:.06em;
+  }
+  .lang-toggle button{
+    background:var(--paper-2);
+    border:none;
+    padding:9px 16px;
+    cursor:pointer;
+    color:var(--ink);
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:.06em;
+  }
+  .lang-toggle button.active{
+    background:var(--ink);
+    color:var(--paper-2);
+  }
+  .lang-toggle button:not(.active):hover{
+    background:var(--line-soft);
+  }
+  .lang-toggle span.divider{
+    width:1.5px;
+    background:var(--ink);
+  }
+
+  .intro{
+    padding:22px 0 8px;
+    display:flex;
+    justify-content:space-between;
+    gap:24px;
+    flex-wrap:wrap;
+  }
+  .intro p{
+    max-width:620px;
+    font-size:14.5px;
+    line-height:1.6;
+    color:var(--ink);
+    margin:0;
+  }
+  .doc-number{
+    font-family:var(--font-mono);
+    font-size:11px;
+    color:var(--muted);
+    text-align:right;
+    white-space:nowrap;
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns:360px 1fr;
+    gap:28px;
+    margin-top:20px;
+  }
+  @media (max-width:860px){
+    .grid{grid-template-columns:1fr;}
+  }
+
+  .panel{
+    background:var(--paper-2);
+    border:1.5px solid var(--ink);
+  }
+  .panel-head{
+    background:var(--ink);
+    color:var(--paper-2);
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    padding:10px 18px;
+  }
+  .panel-body{
+    padding:22px 20px 24px;
+  }
+
+  .field{
+    margin-bottom:20px;
+  }
+  .field:last-child{margin-bottom:0;}
+  .field-label{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    margin-bottom:8px;
+  }
+  .field-label .name{
+    font-size:13px;
+    font-weight:500;
+  }
+  .field-label .val{
+    font-family:var(--font-mono);
+    font-size:14px;
+    font-weight:600;
+    color:var(--brass-dark);
+    min-width:70px;
+    text-align:right;
+  }
+  input[type=range]{
+    width:100%;
+    -webkit-appearance:none;
+    appearance:none;
+    height:3px;
+    background:var(--line);
+    outline:none;
+    margin:0;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;
+    appearance:none;
+    width:15px;
+    height:15px;
+    border-radius:50%;
+    background:var(--brass);
+    border:2px solid var(--ink);
+    cursor:pointer;
+    margin-top:-6px;
+  }
+  input[type=range]::-moz-range-thumb{
+    width:13px;
+    height:13px;
+    border-radius:50%;
+    background:var(--brass);
+    border:2px solid var(--ink);
+    cursor:pointer;
+  }
+  input[type=range]::-webkit-slider-runnable-track{
+    height:3px;
+    background:var(--line);
+  }
+  .range-ticks{
+    display:flex;
+    justify-content:space-between;
+    font-family:var(--font-mono);
+    font-size:10px;
+    color:var(--muted);
+    margin-top:4px;
+  }
+
+  .toggle-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+  }
+  .toggle-row .name{font-size:13px;font-weight:500;}
+  .switch{
+    position:relative;
+    width:42px;
+    height:22px;
+    background:var(--line);
+    border:1.5px solid var(--ink);
+    border-radius:11px;
+    cursor:pointer;
+    flex-shrink:0;
+  }
+  .switch .knob{
+    position:absolute;
+    top:1px;
+    left:1px;
+    width:16px;
+    height:16px;
+    background:var(--paper-2);
+    border:1.5px solid var(--ink);
+    border-radius:50%;
+    transition:left .15s ease;
+  }
+  .switch.on{background:var(--teal);}
+  .switch.on .knob{left:20px;}
+  .field-note{
+    font-size:11.5px;
+    color:var(--muted);
+    line-height:1.5;
+    margin-top:6px;
+  }
+
+  .presets{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-top:4px;
+  }
+  .preset-btn{
+    font-family:var(--font-mono);
+    font-size:11px;
+    padding:6px 10px;
+    background:var(--paper);
+    border:1px solid var(--line);
+    cursor:pointer;
+    color:var(--ink);
+  }
+  .preset-btn:hover{border-color:var(--ink);}
+  .preset-btn.active{
+    background:var(--ink);
+    color:var(--paper-2);
+    border-color:var(--ink);
+  }
+
+  .kpi-strip{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    border:1.5px solid var(--ink);
+    border-top:none;
+  }
+  @media (max-width:700px){
+    .kpi-strip{grid-template-columns:repeat(2,1fr);}
+  }
+  .kpi{
+    padding:16px 18px;
+    border-right:1px solid var(--line);
+  }
+  .kpi:last-child{border-right:none;}
+  .kpi .k-label{
+    font-family:var(--font-mono);
+    font-size:10px;
+    text-transform:uppercase;
+    letter-spacing:.1em;
+    color:var(--muted);
+    margin-bottom:6px;
+  }
+  .kpi .k-val{
+    font-family:var(--font-display);
+    font-size:26px;
+    font-weight:600;
+    color:var(--ink);
+  }
+  .kpi.accent .k-val{color:var(--teal);}
+
+  .ribbon-wrap{
+    padding:24px 20px 8px;
+  }
+  .ribbon-wrap h3{
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin:0 0 14px;
+  }
+  .legend{
+    display:flex;
+    gap:18px;
+    font-family:var(--font-mono);
+    font-size:11px;
+    color:var(--muted);
+    margin-top:10px;
+    flex-wrap:wrap;
+  }
+  .legend span{display:flex;align-items:center;gap:6px;}
+  .legend i{width:10px;height:10px;display:inline-block;border:1px solid var(--ink);}
+
+  table.ledger{
+    width:100%;
+    border-collapse:collapse;
+    font-family:var(--font-mono);
+    font-size:12.5px;
+  }
+  table.ledger th{
+    text-align:right;
+    font-family:var(--font-body);
+    font-weight:600;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.04em;
+    color:var(--paper-2);
+    background:var(--ink);
+    padding:9px 12px;
+  }
+  table.ledger th:first-child, table.ledger td:first-child{text-align:left;}
+  table.ledger td{
+    text-align:right;
+    padding:7px 12px;
+    border-bottom:1px solid var(--line-soft);
+  }
+  table.ledger tr.grace td{color:var(--muted);}
+  table.ledger tr.final td{
+    font-weight:600;
+    background:var(--teal-light);
+    border-top:1.5px solid var(--teal);
+  }
+  table.ledger tr.total td{
+    font-weight:600;
+    border-top:2px double var(--ink);
+    background:var(--paper);
+  }
+
+  .warning{
+    margin-top:26px;
+    border:1.5px solid var(--red);
+    background:#f4e8e4;
+    padding:14px 18px;
+    font-size:12.5px;
+    line-height:1.6;
+    color:#5f2a20;
+  }
+  .warning .w-label{
+    font-family:var(--font-mono);
+    font-size:10.5px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    font-weight:600;
+    margin-bottom:4px;
+    display:block;
+  }
+
+  footer{
+    margin-top:32px;
+    padding-top:14px;
+    border-top:1px solid var(--line);
+    font-family:var(--font-mono);
+    font-size:10.5px;
+    color:var(--muted);
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="brand">
+      <span class="kicker" data-i18n="kicker">Modelo de retorno / plazo fijo</span>
+      <h1>Consultants Investments</h1>
+      <span class="sub" data-i18n="sub">Investment structuring &amp; return calculator</span>
+    </div>
+    <div class="lang-toggle">
+      <button id="btn-es" class="active">ES</button>
+      <span class="divider"></span>
+      <button id="btn-en">EN</button>
+    </div>
+  </header>
+
+  <div class="intro">
+    <p data-i18n="introText">Ajusta el capital, la tasa anual y los plazos de gracia y pago para simular el retorno de una estructura de deuda a plazo fijo con capital protegido. El escenario por defecto refleja la propuesta de 250,000 USD.</p>
+    <div class="doc-number" data-i18n="docNumber">REF. CI-2026-001<br>Documento de trabajo — no vinculante</div>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <div class="panel-head" data-i18n="panelInputs">Términos de la inversión</div>
+      <div class="panel-body">
+
+        <div class="field">
+          <div class="field-label">
+            <span class="name" data-i18n="lblCapital">Capital invertido</span>
+            <span class="val" id="out-capital">$250,000</span>
+          </div>
+          <input type="range" id="in-capital" min="10000" max="1000000" step="5000" value="250000">
+          <div class="range-ticks"><span>$10k</span><span>$1M</span></div>
+        </div>
+
+        <div class="field">
+          <div class="field-label">
+            <span class="name" data-i18n="lblTasa">Tasa de interés anual</span>
+            <span class="val" id="out-tasa">15.0%</span>
+          </div>
+          <input type="range" id="in-tasa" min="5" max="35" step="0.5" value="15">
+          <div class="range-ticks"><span>5%</span><span>35%</span></div>
+          <div class="presets" id="presets"></div>
+        </div>
+
+        <div class="field">
+          <div class="field-label">
+            <span class="name" data-i18n="lblGracia">Meses de gracia</span>
+            <span class="val" id="out-gracia">6</span>
+          </div>
+          <input type="range" id="in-gracia" min="0" max="12" step="1" value="6">
+          <div class="range-ticks"><span>0</span><span>12</span></div>
+        </div>
+
+        <div class="field">
+          <div class="field-label">
+            <span class="name" data-i18n="lblPago">Meses pagando interés</span>
+            <span class="val" id="out-pago">6</span>
+          </div>
+          <input type="range" id="in-pago" min="1" max="18" step="1" value="6">
+          <div class="range-ticks"><span>1</span><span>18</span></div>
+          <div class="field-note" data-i18n="notePlazo">Plazo total: gracia + pago de interés.</div>
+        </div>
+
+        <div class="field">
+          <div class="toggle-row">
+            <span class="name" data-i18n="lblAcum">Interés de gracia se acumula</span>
+            <div class="switch on" id="toggle-acum"><div class="knob"></div></div>
+          </div>
+          <div class="field-note" data-i18n="noteAcum">Si está activo, el interés no cobrado durante la gracia se reparte entre los meses de pago. Si se apaga, esos meses de interés se condonan al inversionista.</div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head" data-i18n="panelOutputs">Resultado del escenario</div>
+
+      <div class="kpi-strip">
+        <div class="kpi">
+          <div class="k-label" data-i18n="kpiInteres">Interés total pagado</div>
+          <div class="k-val" id="kpi-interes">$37,500</div>
+        </div>
+        <div class="kpi accent">
+          <div class="k-label" data-i18n="kpiTae">Tasa anual efectiva</div>
+          <div class="k-val" id="kpi-tae">15.0%</div>
+        </div>
+        <div class="kpi">
+          <div class="k-label" data-i18n="kpiCuota">Cuota mensual (fase de pago)</div>
+          <div class="k-val" id="kpi-cuota">$6,250</div>
+        </div>
+        <div class="kpi">
+          <div class="k-label" data-i18n="kpiTotal">Total devuelto al mes final</div>
+          <div class="k-val" id="kpi-total">$287,500</div>
+        </div>
+      </div>
+
+      <div class="ribbon-wrap">
+        <h3 data-i18n="ribbonTitle">Línea de tiempo del plazo</h3>
+        <svg id="ribbon" width="100%" height="86" viewBox="0 0 1000 86"></svg>
+        <div class="legend">
+          <span><i style="background:#c9c1ac"></i><span data-i18n="legGracia">Gracia — sin pago</span></span>
+          <span><i style="background:#2e5f56"></i><span data-i18n="legPago">Pago de interés</span></span>
+          <span><i style="background:#a3743a"></i><span data-i18n="legCapital">Devolución de capital</span></span>
+        </div>
+      </div>
+
+      <div style="padding:20px;overflow-x:auto;">
+        <table class="ledger" id="ledger">
+          <thead>
+            <tr>
+              <th data-i18n="colMes">Mes</th>
+              <th data-i18n="colFase">Fase</th>
+              <th data-i18n="colInteres">Interés devengado</th>
+              <th data-i18n="colPagoInt">Pago de interés</th>
+              <th data-i18n="colPagoCap">Pago de capital</th>
+              <th data-i18n="colFlujo">Flujo al inversionista</th>
+            </tr>
+          </thead>
+          <tbody id="ledger-body"></tbody>
+        </table>
+      </div>
+
+      <div style="padding:0 20px 22px;">
+        <div class="warning">
+          <span class="w-label" data-i18n="warnLabel">Nota de referencia</span>
+          <span data-i18n="warnText">Tasas anuales sostenidas por encima de ~20% en estructuras de capital protegido merecen escrutinio adicional — verifica siempre la fuente de repago y las garantías reales detrás de la oferta.</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <span data-i18n="footerLeft">Consultants Investments — documento de simulación, no constituye asesoría financiera</span>
+    <span id="footer-date"></span>
+  </footer>
+
+</div>
+
+<script>
+const i18n = {
+  es: {
+    kicker: "Modelo de retorno / plazo fijo",
+    sub: "Calculadora de estructuración de inversión",
+    introText: "Ajusta el capital, la tasa anual y los plazos de gracia y pago para simular el retorno de una estructura de deuda a plazo fijo con capital protegido. El escenario por defecto refleja la propuesta de 250,000 USD.",
+    docNumber: "REF. CI-2026-001<br>Documento de trabajo — no vinculante",
+    panelInputs: "Términos de la inversión",
+    lblCapital: "Capital invertido",
+    lblTasa: "Tasa de interés anual",
+    lblGracia: "Meses de gracia",
+    lblPago: "Meses pagando interés",
+    notePlazo: "Plazo total: gracia + pago de interés.",
+    lblAcum: "Interés de gracia se acumula",
+    noteAcum: "Si está activo, el interés no cobrado durante la gracia se reparte entre los meses de pago. Si se apaga, esos meses de interés se condonan al inversionista.",
+    panelOutputs: "Resultado del escenario",
+    kpiInteres: "Interés total pagado",
+    kpiTae: "Tasa anual efectiva",
+    kpiCuota: "Cuota mensual (fase de pago)",
+    kpiTotal: "Total devuelto al mes final",
+    ribbonTitle: "Línea de tiempo del plazo",
+    legGracia: "Gracia — sin pago",
+    legPago: "Pago de interés",
+    legCapital: "Devolución de capital",
+    colMes: "Mes",
+    colFase: "Fase",
+    colInteres: "Interés devengado",
+    colPagoInt: "Pago de interés",
+    colPagoCap: "Pago de capital",
+    colFlujo: "Flujo al inversionista",
+    warnLabel: "Nota de referencia",
+    warnText: "Tasas anuales sostenidas por encima de ~20% en estructuras de capital protegido merecen escrutinio adicional — verifica siempre la fuente de repago y las garantías reales detrás de la oferta.",
+    footerLeft: "Consultants Investments — documento de simulación, no constituye asesoría financiera",
+    faseGracia: "Gracia",
+    faseInteres: "Interés",
+    faseFinal: "Interés + capital",
+    faseTotal: "Total",
+    on: "Sí",
+    off: "No"
+  },
+  en: {
+    kicker: "Return model / fixed term",
+    sub: "Investment structuring calculator",
+    introText: "Adjust the capital, annual rate, and grace / payment periods to simulate the return on a capital-protected fixed-term debt structure. The default scenario reflects the 250,000 USD proposal.",
+    docNumber: "REF. CI-2026-001<br>Working document — non-binding",
+    panelInputs: "Investment terms",
+    lblCapital: "Capital invested",
+    lblTasa: "Annual interest rate",
+    lblGracia: "Grace months",
+    lblPago: "Months paying interest",
+    notePlazo: "Total term: grace + interest-payment months.",
+    lblAcum: "Grace interest accrues",
+    noteAcum: "When on, interest not collected during the grace period is spread across the payment months. When off, that interest is simply waived for the investor.",
+    panelOutputs: "Scenario results",
+    kpiInteres: "Total interest paid",
+    kpiTae: "Effective annual rate",
+    kpiCuota: "Monthly payment (payment phase)",
+    kpiTotal: "Total returned at final month",
+    ribbonTitle: "Term timeline",
+    legGracia: "Grace — no payment",
+    legPago: "Interest payment",
+    legCapital: "Capital return",
+    colMes: "Month",
+    colFase: "Phase",
+    colInteres: "Interest accrued",
+    colPagoInt: "Interest paid",
+    colPagoCap: "Capital paid",
+    colFlujo: "Flow to investor",
+    warnLabel: "Reference note",
+    warnText: "Sustained annual rates above ~20% on capital-protected structures deserve extra scrutiny — always verify the source of repayment and any real collateral behind the offer.",
+    footerLeft: "Consultants Investments — simulation document, not financial advice",
+    faseGracia: "Grace",
+    faseInteres: "Interest",
+    faseFinal: "Interest + capital",
+    faseTotal: "Total",
+    on: "Yes",
+    off: "No"
+  }
+};
+
+let lang = "es";
+const presetsList = [
+  {es:"Conservador 12%", en:"Conservative 12%", val:12},
+  {es:"Base 15%", en:"Base 15%", val:15},
+  {es:"Competitivo 18%", en:"Competitive 18%", val:18},
+  {es:"Agresivo 22%", en:"Aggressive 22%", val:22}
+];
+
+const $ = id => document.getElementById(id);
+const fmtUSD = n => "$" + Math.round(n).toLocaleString("en-US");
+const fmtPct = n => (Math.round(n*1000)/10).toFixed(1) + "%";
+
+function applyI18n(){
+  document.documentElement.lang = lang;
+  const dict = i18n[lang];
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const key = el.getAttribute("data-i18n");
+    if(dict[key]!==undefined) el.innerHTML = dict[key];
+  });
+  $("btn-es").classList.toggle("active", lang==="es");
+  $("btn-en").classList.toggle("active", lang==="en");
+  buildPresets();
+  render();
+}
+
+function buildPresets(){
+  const wrap = $("presets");
+  wrap.innerHTML = "";
+  const tasa = parseFloat($("in-tasa").value);
+  presetsList.forEach(p=>{
+    const b = document.createElement("button");
+    b.className = "preset-btn" + (Math.abs(tasa-p.val)<0.01 ? " active":"");
+    b.textContent = p[lang];
+    b.onclick = ()=>{ $("in-tasa").value = p.val; render(); };
+    wrap.appendChild(b);
+  });
+}
+
+let acumOn = true;
+$("toggle-acum").addEventListener("click", ()=>{
+  acumOn = !acumOn;
+  $("toggle-acum").classList.toggle("on", acumOn);
+  render();
+});
+
+["in-capital","in-tasa","in-gracia","in-pago"].forEach(id=>{
+  $(id).addEventListener("input", render);
+});
+
+function computeSchedule(capital, tasaAnual, meses_gracia, meses_pago){
+  const plazo = meses_gracia + meses_pago;
+  const tasaMensual = tasaAnual/12;
+  let acumGracia = 0;
+  const rows = [];
+  for(let m=1; m<=plazo; m++){
+    const enGracia = m <= meses_gracia;
+    const interesDev = capital * tasaMensual;
+    if(enGracia){
+      acumGracia += interesDev;
+    }
+    rows.push({mes:m, enGracia, interesDev, acumGraciaSnapshot: acumGracia});
+  }
+  const graciaTotal = acumOn ? acumGracia : 0;
+  let totalInteres = 0;
+  rows.forEach(r=>{
+    if(r.enGracia){
+      r.pagoInteres = 0;
+      r.pagoCapital = 0;
+    } else {
+      r.pagoInteres = r.interesDev + (meses_pago>0 ? graciaTotal/meses_pago : 0);
+      r.pagoCapital = (r.mes === plazo) ? capital : 0;
+      totalInteres += r.pagoInteres;
+    }
+    r.flujo = r.pagoInteres + r.pagoCapital;
+  });
+  return {rows, totalInteres, plazo};
+}
+
+function render(){
+  const capital = parseFloat($("in-capital").value);
+  const tasaAnual = parseFloat($("in-tasa").value)/100;
+  const meses_gracia = parseInt($("in-gracia").value);
+  const meses_pago = parseInt($("in-pago").value);
+  const dict = i18n[lang];
+
+  $("out-capital").textContent = fmtUSD(capital);
+  $("out-tasa").textContent = fmtPct(tasaAnual);
+  $("out-gracia").textContent = meses_gracia;
+  $("out-pago").textContent = meses_pago;
+  buildPresets();
+
+  const {rows, totalInteres, plazo} = computeSchedule(capital, tasaAnual, meses_gracia, meses_pago);
+  const tae = plazo>0 ? Math.pow(1+ (totalInteres/capital), 12/plazo) - 1 : 0;
+  const cuotaProm = meses_pago>0 ? totalInteres/meses_pago : 0;
+  const totalDevuelto = capital + totalInteres;
+
+  $("kpi-interes").textContent = fmtUSD(totalInteres);
+  $("kpi-tae").textContent = fmtPct(tae);
+  $("kpi-cuota").textContent = fmtUSD(cuotaProm);
+  $("kpi-total").textContent = fmtUSD(totalDevuelto);
+
+  const tbody = $("ledger-body");
+  tbody.innerHTML = "";
+  rows.forEach(r=>{
+    const tr = document.createElement("tr");
+    const isFinal = r.mes === plazo;
+    tr.className = r.enGracia ? "grace" : (isFinal ? "final" : "");
+    const fase = r.enGracia ? dict.faseGracia : (isFinal ? dict.faseFinal : dict.faseInteres);
+    tr.innerHTML = `<td>${r.mes}</td><td>${fase}</td><td>${fmtUSD(r.interesDev)}</td><td>${fmtUSD(r.pagoInteres)}</td><td>${fmtUSD(r.pagoCapital)}</td><td>${fmtUSD(r.flujo)}</td>`;
+    tbody.appendChild(tr);
+  });
+  const trTotal = document.createElement("tr");
+  trTotal.className = "total";
+  trTotal.innerHTML = `<td>${dict.faseTotal}</td><td></td><td>${fmtUSD(rows.reduce((s,r)=>s+r.interesDev,0))}</td><td>${fmtUSD(totalInteres)}</td><td>${fmtUSD(capital)}</td><td>${fmtUSD(totalInteres+capital)}</td>`;
+  tbody.appendChild(trTotal);
+
+  drawRibbon(rows, plazo, meses_gracia, meses_pago);
+}
+
+function drawRibbon(rows, plazo, meses_gracia, meses_pago){
+  const svg = $("ribbon");
+  const W = 1000, H = 86;
+  const trackY = 34, trackH = 20;
+  const marginX = 6;
+  const usableW = W - marginX*2;
+  const segW = usableW / plazo;
+  let html = "";
+  const maxInt = Math.max(...rows.map(r=>r.interesDev), 1);
+  rows.forEach((r,i)=>{
+    const x = marginX + i*segW;
+    const isFinal = r.mes === plazo;
+    const color = r.enGracia ? "#c9c1ac" : (isFinal ? "#a3743a" : "#2e5f56");
+    html += `<rect x="${x}" y="${trackY}" width="${segW-1.5}" height="${trackH}" fill="${color}" stroke="#161d2b" stroke-width="0.75"/>`;
+    const barH = (r.interesDev/maxInt) * 26;
+    html += `<rect x="${x}" y="${trackY-6-barH}" width="${segW-1.5}" height="${barH}" fill="${r.enGracia?'#a99f88':'#2e5f56'}" opacity="0.55"/>`;
+    if(plazo <= 18){
+      html += `<text x="${x+(segW-1.5)/2}" y="${trackY+trackH+13}" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#6b6455" text-anchor="middle">${r.mes}</text>`;
+    }
+  });
+  html += `<line x1="${marginX}" y1="${trackY+trackH}" x2="${W-marginX}" y2="${trackY+trackH}" stroke="#161d2b" stroke-width="1"/>`;
+  svg.innerHTML = html;
+}
+
+$("btn-es").addEventListener("click", ()=>{ lang="es"; applyI18n(); });
+$("btn-en").addEventListener("click", ()=>{ lang="en"; applyI18n(); });
+
+const now = new Date();
+$("footer-date").textContent = now.toISOString().slice(0,10);
+
+applyI18n();
+</script>
+</body>
+</html>
